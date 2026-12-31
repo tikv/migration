@@ -3,11 +3,14 @@ on:
   pull_request:
     types: [edited, opened, synchronize, reopened]
 
+permissions:
+  contents: read
+
 jobs:
   title-check:
     runs-on: ubuntu-latest
     steps:
-      - uses: naveenk1223/action-pr-title@master
+      - uses: naveenk1223/action-pr-title@3aa93d134e256c2f2c2cbba87567728bbbd5b405 # master
         with:
           regex: '(\[to|fix|close #[0-9]+\]|Bump) .+' # "Bump" is for the auto-generated PRs from Dependabot
           prefix_case_sensitive: true
